@@ -7,7 +7,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
   <section class="contact-hero">
     <div class="container contact-grid">
       <div>
-        <span class="eyebrow">Discuss a mandate</span>
+        <span class="eyebrow">Discuss a Mandate</span>
         <h1 class="display">Bring us the problem no template could solve.</h1>
         <p>A lake that will not stay clean. An asset that earns nothing. A festival that outgrows its facilities. A scheme whose data does not add up.</p>
         <p>Tell us what is stuck, and we will tell you honestly how we would move it.</p>
@@ -57,9 +57,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
     display: grid;
     align-items: center;
     color: var(--white);
-    background:
-      linear-gradient(135deg, rgba(9,29,49,.97), rgba(16,42,67,.92)),
-      repeating-linear-gradient(90deg, transparent 0 70px, rgba(255,255,255,.03) 70px 71px);
+    background: var(--primary-navy);
   }
 
   .contact-grid {
@@ -80,7 +78,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 
   .contact-grid > div:first-child > p {
     max-width: 660px;
-    color: #d3e0e9;
+    color: var(--light-teal);
     font-size: 1.08rem;
     line-height: 1.75;
   }
@@ -88,7 +86,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
   .form-panel {
     min-height: 480px;
     color: var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius-md);
     padding: 34px;
     background: var(--white);
   }
@@ -101,7 +99,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
   label {
     display: grid;
     gap: 7px;
-    color: #36566f;
+    color: var(--slate);
     font-size: .78rem;
     font-weight: 800;
   }
@@ -111,7 +109,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
     width: 100%;
     box-sizing: border-box;
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     padding: 12px;
     color: var(--ink);
     background: var(--paper);

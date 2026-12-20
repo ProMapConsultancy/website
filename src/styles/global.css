@@ -1,16 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #102a43;
-  --ink-deep: #091d31;
-  --teal: #1d7a78;
-  --gold: #e8ad62;
-  --paper: #f7f5ef;
-  --white: #ffffff;
-  --slate: #486581;
-  --line: #d8e0e8;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --midnight-blue: #102B3F;
+  --deep-blue: #193D55;
+  --forest-teal: #167C75;
+  --muted-copper: #D7A66B;
+  --warm-ivory: #F4F3ED;
+  --pure-white: #FFFFFF;
+  --slate: #536574;
+  --soft-grey: #E3E8E7;
+  --pale-teal: #E8F1EF;
+  --deep-ink: #172A36;
+
+  --primary-navy: var(--midnight-blue);
+  --secondary-teal: var(--forest-teal);
+  --accent-saffron: var(--muted-copper);
+  --white: var(--pure-white);
+  --light-border: var(--soft-grey);
+  --light-teal: var(--pale-teal);
+  --gold: var(--muted-copper);
+  --ink-deep: var(--deep-ink);
+  --teal: var(--forest-teal);
+  --paper: var(--warm-ivory);
+  --line: var(--soft-grey);
+  --ink: var(--midnight-blue);
+  --heading-font: "Manrope", "Segoe UI", sans-serif;
+  --body-font: "Inter", "Segoe UI", sans-serif;
+  --serif: var(--heading-font);
+  --sans: var(--body-font);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 16px 40px rgba(16,43,63,.08);
+  --shadow-hover: 0 20px 44px rgba(16,43,63,.12);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --container-width: 1180px;
 }
 
 html {
@@ -52,7 +82,7 @@ select {
 }
 
 .container {
-  width: min(1180px, calc(100% - 40px));
+  width: min(var(--container-width), calc(100% - 40px));
   margin-inline: auto;
 }
 
@@ -76,8 +106,8 @@ select {
 
 .display {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
+  font-family: var(--heading-font);
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 0.98;
 }
@@ -93,7 +123,7 @@ select {
 
 .section-heading h2 {
   margin: 16px 0 18px;
-  font-family: var(--serif);
+  font-family: var(--heading-font);
   font-size: clamp(2.35rem, 5vw, 4.5rem);
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -115,7 +145,7 @@ select {
   justify-content: center;
   gap: 10px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   padding: 14px 22px;
   font-size: 0.88rem;
   font-weight: 800;
@@ -123,19 +153,19 @@ select {
 }
 
 .btn-primary {
-  color: var(--ink-deep);
-  background: var(--gold);
+  color: var(--white);
+  background: var(--secondary-teal);
 }
 
 .btn-primary:hover {
-  background: #f1c17d;
+  background: var(--deep-blue);
   transform: translateY(-2px);
 }
 
 .btn-secondary {
-  color: var(--ink);
-  border-color: var(--line);
-  background: rgba(255,255,255,0.72);
+  color: var(--midnight-blue);
+  border-color: var(--soft-grey);
+  background: var(--pure-white);
 }
 
 .btn-secondary:hover {
@@ -156,14 +186,18 @@ select {
   border: 1px solid var(--line);
 }
 
+
 .card {
   background: var(--white);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-md);
   padding: 34px;
+  box-shadow: var(--shadow-card);
 }
 
 .card h3 {
   margin: 14px 0 12px;
-  font-family: var(--serif);
+  font-family: var(--heading-font);
   font-size: 1.45rem;
   line-height: 1.12;
 }

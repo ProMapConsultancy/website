@@ -44,7 +44,7 @@ import { practiceAreas } from '../data/practiceAreas';
     <div class="container">
       <p class="eyebrow">A mandate rarely fits one practice</p>
       <h2>Bring us the whole problem.</h2>
-      <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </BaseLayout>
@@ -55,9 +55,7 @@ import { practiceAreas } from '../data/practiceAreas';
     display: grid;
     align-items: end;
     color: var(--white);
-    background:
-      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.88)),
-      repeating-linear-gradient(90deg, transparent 0 80px, rgba(255,255,255,.03) 80px 81px);
+    background: var(--primary-navy);
   }
 
   .page-hero .container { padding-block: 82px; }
@@ -72,7 +70,7 @@ import { practiceAreas } from '../data/practiceAreas';
     z-index: 30;
     top: 78px;
     border-bottom: 1px solid var(--line);
-    background: rgba(247,245,239,.96);
+    background: rgba(244,243,237,.96);
   }
 
   .practice-nav .container {
@@ -96,7 +94,7 @@ import { practiceAreas } from '../data/practiceAreas';
     padding-block: 92px;
   }
 
-  .area:nth-child(even) { background: #edf1f2; }
+  .area:nth-child(even) { background: var(--light-teal); }
 
   .area-grid {
     display: grid;

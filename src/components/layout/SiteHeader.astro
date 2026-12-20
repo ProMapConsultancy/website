@@ -29,7 +29,7 @@ const links = [
           {label}
         </a>
       ))}
-      <a class="nav-cta" href="/contact/">Discuss a mandate</a>
+      <a class="nav-cta" href="/contact/">Discuss a Mandate</a>
     </nav>
   </div>
 </header>
@@ -40,8 +40,8 @@ const links = [
     z-index: 50;
     top: 0;
     height: 78px;
-    border-bottom: 1px solid rgba(216,224,232,.9);
-    background: rgba(247,245,239,.96);
+    border-bottom: 1px solid var(--light-border);
+    background: rgba(244,243,237,.96);
     backdrop-filter: blur(14px);
   }
 
@@ -59,7 +59,7 @@ const links = [
     align-items: center;
     gap: 10px;
     color: var(--ink-deep);
-    font-family: var(--serif);
+    font-family: var(--heading-font);
     font-size: 1.35rem;
     font-weight: 700;
   }
@@ -71,7 +71,8 @@ const links = [
     place-items: center;
     color: var(--white);
     border-radius: 2px 14px 2px 2px;
-    background: var(--ink);
+    border-bottom: 3px solid var(--muted-copper);
+    background: var(--primary-navy);
   }
 
   .primary-nav {
@@ -82,7 +83,7 @@ const links = [
 
   .primary-nav a {
     position: relative;
-    color: #36566f;
+    color: var(--slate);
     font-size: .82rem;
     font-weight: 750;
   }
@@ -114,9 +115,9 @@ const links = [
     display: inline-flex;
     align-items: center;
     padding-inline: 16px;
-    color: var(--ink-deep);
-    border-radius: 2px;
-    background: var(--gold);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    background: var(--secondary-teal);
   }
 
   .menu-button,

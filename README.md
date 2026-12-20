@@ -47,3 +47,8 @@ text and data-handling notice must receive approval.
 6. Verify direct routes, assets, metadata and `/404.html`.
 
 No backend or database is required.
+
+## Image source
+
+The hero image is sourced from Unsplash and stored locally in
+`public/images/hero-infrastructure.jpg`.

@@ -9,26 +9,26 @@ import { practiceAreas } from '../data/practiceAreas';
       <div class="hero-copy">
         <p class="eyebrow">Government advisory and consulting</p>
         <h1 class="display">Governance,<br /><em>Engineered.</em></h1>
-        <p class="hero-lede">We help state ministries, district administrations and local bodies turn public resources into measurable outcomes, joining policy insight, engineering discipline and data intelligence in one team.</p>
+        <p class="hero-lede">We help state ministries, district administrations and local bodies turn public resources into measurable outcomes, by joining policy insight, engineering discipline and data intelligence in one team.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-secondary" href="/practice-areas/">Explore our practices</a>
+          <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="/practice-areas/">Explore Our Practices</a>
         </div>
         <p class="signature">From the Secretariat to the Last Mile.</p>
       </div>
-      <div class="hero-visual" aria-label="Illustration of governance connected to local delivery">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="core">
-          <span>Policy</span>
-          <strong>One team</strong>
-          <span>Delivery</span>
-        </div>
-        <div class="node node-policy">Policy</div>
-        <div class="node node-engineering">Engineering</div>
-        <div class="node node-data">Data</div>
-        <div class="node node-ground">Ground</div>
-      </div>
+      <figure class="hero-visual">
+        <img src="/images/hero-infrastructure.jpg" alt="Historic Indian public monument reflected in water" width="1600" height="1067" fetchpriority="high" />
+        <figcaption>Public heritage and infrastructure</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="Our multidisciplinary approach">
+    <div class="container proof-grid">
+      <p><strong>Policy</strong><span>Judgement for public mandates</span></p>
+      <p><strong>Engineering</strong><span>Precision for public assets</span></p>
+      <p><strong>Data</strong><span>Evidence for decisions</span></p>
+      <p><strong>Delivery</strong><span>Outcomes through implementation</span></p>
     </div>
   </section>
 
@@ -94,26 +94,26 @@ import { practiceAreas } from '../data/practiceAreas';
       <p class="eyebrow">Start with the mandate</p>
       <h2>Every district has a resource waiting for its highest use.</h2>
       <p>Let us help you find it, design for it and deliver it.</p>
-      <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    min-height: 650px;
+    min-height: 680px;
     display: grid;
     align-items: center;
     color: var(--white);
     background:
-      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.90)),
-      repeating-linear-gradient(90deg, transparent 0 80px, rgba(255,255,255,.04) 80px 81px);
+      var(--primary-navy);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.08fr .92fr;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
     align-items: center;
+    gap: 64px;
   }
 
   .hero-copy {
@@ -121,23 +121,25 @@ import { practiceAreas } from '../data/practiceAreas';
   }
 
   .hero .eyebrow {
-    color: #9dc7c4;
+    color: var(--light-teal);
   }
 
   .hero h1 {
     margin: 22px 0 26px;
-    font-size: clamp(4rem, 8vw, 7.4rem);
+    font-family: var(--heading-font);
+    font-size: clamp(4rem, 7vw, 6.8rem);
+    font-weight: 700;
   }
 
   .hero h1 em {
-    color: var(--gold);
+    color: var(--pure-white);
     font-style: normal;
   }
 
   .hero-lede {
     max-width: 670px;
     margin: 0;
-    color: #d4e0e9;
+    color: var(--pale-teal);
     font-size: clamp(1.05rem, 2vw, 1.28rem);
     line-height: 1.72;
   }
@@ -148,67 +150,95 @@ import { practiceAreas } from '../data/practiceAreas';
     margin-top: 34px;
   }
 
+  .hero .btn-secondary {
+    color: var(--pure-white);
+    border-color: rgba(255,255,255,.58);
+    background: transparent;
+  }
+
+  .hero .btn-secondary:hover {
+    border-color: var(--pure-white);
+    background: rgba(255,255,255,.08);
+  }
+
   .signature {
     margin: 24px 0 0;
-    color: #aebfd0;
-    font-family: var(--serif);
+    color: var(--muted-copper);
+    font-family: var(--heading-font);
     font-size: 1.02rem;
   }
 
   .hero-visual {
     position: relative;
-    width: 420px;
-    height: 420px;
+    width: 100%;
+    height: 510px;
+    margin: 0;
     justify-self: end;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(5,20,35,.28);
   }
 
-  .orbit {
-    position: absolute;
-    border: 1px solid rgba(232,173,98,.28);
-    border-radius: 50%;
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
   }
 
-  .orbit-one { inset: 48px; }
-  .orbit-two { inset: 92px; }
-
-  .core {
+  .hero-visual::after {
     position: absolute;
-    inset: 145px;
+    inset: 0;
+    content: "";
+    background: linear-gradient(180deg, transparent 55%, rgba(16,43,63,.62));
+  }
+
+  .hero-visual figcaption {
+    position: absolute;
+    z-index: 2;
+    right: 20px;
+    bottom: 18px;
+    color: var(--white);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .proof-strip {
+    border-bottom: 1px solid var(--light-border);
+    background: var(--white);
+  }
+
+  .proof-grid {
     display: grid;
-    place-content: center;
-    text-align: center;
-    border: 1px solid rgba(232,173,98,.5);
-    border-radius: 50%;
-    background: rgba(9,29,49,.92);
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .core strong {
-    color: var(--gold);
-    font-family: var(--serif);
+  .proof-grid p {
+    min-height: 116px;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    border-right: 1px solid var(--light-border);
+    padding: 20px 28px;
   }
 
-  .core span {
-    color: #9fc1c3;
-    font-size: .7rem;
+  .proof-grid p:first-child {
+    border-left: 1px solid var(--light-border);
   }
 
-  .node {
-    position: absolute;
-    min-width: 92px;
-    padding: 11px;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,.14);
-    border-radius: 2px;
-    background: var(--ink);
-    font-size: .78rem;
+  .proof-grid strong {
+    margin-bottom: 6px;
+    color: var(--primary-navy);
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
   }
 
-  .node-policy { top: 18px; left: 164px; }
-  .node-engineering { right: -18px; top: 164px; }
-  .node-data { bottom: 18px; left: 164px; }
-  .node-ground { left: -18px; top: 164px; }
+  .proof-grid span {
+    color: var(--slate);
+    font-size: .82rem;
+  }
 
   .problem {
     background: var(--paper);
@@ -243,7 +273,7 @@ import { practiceAreas } from '../data/practiceAreas';
   }
 
   .beliefs {
-    background: #edf1f2;
+    background: var(--light-teal);
   }
 
   .belief-grid .card > span {
@@ -266,7 +296,7 @@ import { practiceAreas } from '../data/practiceAreas';
   }
 
   .practices {
-    background: var(--white);
+    background: var(--warm-ivory);
   }
 
   .practice-heading {
@@ -292,6 +322,7 @@ import { practiceAreas } from '../data/practiceAreas';
     min-height: 230px;
     border-top: 1px solid var(--line);
     border-right: 1px solid var(--line);
+    border-radius: 0;
     padding: 28px;
     transition: 180ms ease;
   }
@@ -303,6 +334,7 @@ import { practiceAreas } from '../data/practiceAreas';
   .practice-card:hover {
     color: var(--white);
     background: var(--ink);
+    box-shadow: var(--shadow-card);
   }
 
   .practice-number {
@@ -326,7 +358,7 @@ import { practiceAreas } from '../data/practiceAreas';
 
   .practice-card:hover p,
   .practice-card:hover .practice-number {
-    color: #bdd3df;
+    color: var(--light-teal);
   }
 
   .practice-arrow {
@@ -364,7 +396,7 @@ import { practiceAreas } from '../data/practiceAreas';
 
   .cta-inner > p:not(.eyebrow) {
     grid-row: 3;
-    color: #bdcddb;
+    color: var(--light-teal);
   }
 
   .cta-inner .btn {
@@ -376,10 +408,20 @@ import { practiceAreas } from '../data/practiceAreas';
   @media (max-width: 900px) {
     .hero-grid {
       grid-template-columns: 1fr;
+      gap: 0;
     }
 
     .hero-visual {
-      display: none;
+      height: 380px;
+      margin: 0 0 56px;
+    }
+
+    .proof-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .proof-grid p:nth-child(3) {
+      border-left: 1px solid var(--light-border);
     }
 
     .problem-grid,
@@ -425,6 +467,20 @@ import { practiceAreas } from '../data/practiceAreas';
     .hero-actions {
       align-items: stretch;
       flex-direction: column;
+    }
+
+    .hero-visual {
+      height: 300px;
+      margin-bottom: 40px;
+    }
+
+    .proof-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .proof-grid p,
+    .proof-grid p:nth-child(3) {
+      border-left: 1px solid var(--light-border);
     }
 
     .practice-grid {

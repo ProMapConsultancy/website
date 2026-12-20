@@ -43,7 +43,7 @@ import { engagementModels } from '../data/engagementModels';
   <section class="cta-band">
     <div class="container">
       <p>We bring the depth of a large consultancy and the field speed of a start-up.</p>
-      <a class="btn btn-primary" href="/contact/">Discuss a mandate</a>
+      <a class="btn btn-primary" href="/contact/">Discuss a Mandate</a>
     </div>
   </section>
 </BaseLayout>
@@ -82,17 +82,17 @@ import { engagementModels } from '../data/engagementModels';
   .engagement-grid div strong { color: var(--teal); font-size: .72rem; text-transform: uppercase; }
   .engagement-grid div p { margin: 6px 0 0; font-size: .9rem; }
 
-  .comparison { background: #edf1f2; }
+  .comparison { background: var(--light-teal); }
 
   .comparison-table {
-    border-top: 1px solid #c9d4dc;
+    border-top: 1px solid var(--light-border);
   }
 
   .comparison-table p {
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin: 0;
-    border-bottom: 1px solid #c9d4dc;
+    border-bottom: 1px solid var(--light-border);
   }
 
   .comparison-table span,
@@ -101,7 +101,7 @@ import { engagementModels } from '../data/engagementModels';
   }
 
   .comparison-table span { color: var(--slate); }
-  .comparison-table strong { color: var(--ink); border-left: 1px solid #c9d4dc; background: rgba(255,255,255,.6); }
+  .comparison-table strong { color: var(--ink); border-left: 1px solid var(--light-border); background: var(--white); }
 
   .cta-band {
     color: var(--white);
@@ -129,6 +129,6 @@ import { engagementModels } from '../data/engagementModels';
     .engagement-grid article { border-right: 0; }
     .comparison-table p,
     .cta-band .container { grid-template-columns: 1fr; }
-    .comparison-table strong { border-left: 0; border-top: 1px solid #c9d4dc; }
+    .comparison-table strong { border-left: 0; border-top: 1px solid var(--light-border); }
   }
 </style>

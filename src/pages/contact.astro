@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+---
+
+<BaseLayout title="Discuss a Mandate | ProMap" description="Bring us the public-sector problem no template could solve." active="contact">
+  <section class="contact-hero">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Discuss a mandate</span>
+        <h1 class="display">Bring us the problem no template could solve.</h1>
+        <p>A lake that will not stay clean. An asset that earns nothing. A festival that outgrows its facilities. A scheme whose data does not add up.</p>
+        <p>Tell us what is stuck, and we will tell you honestly how we would move it.</p>
+      </div>
+
+      <div class="form-panel">
+        {formEndpoint ? (
+          <form action={formEndpoint} method="POST">
+            <label>
+              Name
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Organisation
+              <input type="text" name="organisation" autocomplete="organization" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              Mandate or challenge
+              <textarea name="message" rows="6" required></textarea>
+            </label>
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span>I consent to being contacted about this enquiry.</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Send mandate <span aria-hidden="true">↗</span></button>
+          </form>
+        ) : (
+          <div class="form-unavailable">
+            <span>Enquiry routing not yet configured</span>
+            <h2>Prepare the mandate details</h2>
+            <p>Organisation, public problem, geography, timeline, decision-maker and the point where delivery is stuck.</p>
+            <p>Do not submit sensitive personal or confidential operational information before an approved secure destination is configured.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-hero {
+    min-height: calc(100vh - 78px);
+    display: grid;
+    align-items: center;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, rgba(9,29,49,.97), rgba(16,42,67,.92)),
+      repeating-linear-gradient(90deg, transparent 0 70px, rgba(255,255,255,.03) 70px 71px);
+  }
+
+  .contact-grid {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .contact-grid .eyebrow { color: var(--gold); }
+
+  .contact-grid h1 {
+    max-width: 700px;
+    margin: 20px 0 28px;
+    font-size: clamp(3.4rem, 6vw, 6rem);
+  }
+
+  .contact-grid > div:first-child > p {
+    max-width: 660px;
+    color: #d3e0e9;
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .form-panel {
+    min-height: 480px;
+    color: var(--ink);
+    border-radius: 3px;
+    padding: 34px;
+    background: var(--white);
+  }
+
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  label {
+    display: grid;
+    gap: 7px;
+    color: #36566f;
+    font-size: .78rem;
+    font-weight: 800;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  textarea { resize: vertical; }
+
+  .consent {
+    grid-template-columns: 18px 1fr;
+    align-items: start;
+    font-weight: 500;
+  }
+
+  .consent input { width: 18px; }
+
+  .form-panel button {
+    border: 0;
+    cursor: pointer;
+  }
+
+  .form-unavailable {
+    min-height: 412px;
+    display: grid;
+    align-content: center;
+  }
+
+  .form-unavailable span {
+    color: var(--teal);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .form-unavailable h2 {
+    margin: 18px 0 12px;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+  }
+
+  .form-unavailable p {
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 42px;
+      padding-block: 72px;
+    }
+
+    .form-panel { max-width: 620px; }
+  }
+
+  @media (max-width: 520px) {
+    .contact-grid h1 { font-size: 3.2rem; }
+    .form-panel { padding: 24px 18px; }
+  }
+</style>

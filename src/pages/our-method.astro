@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { methodSteps } from '../data/methodSteps';
+---
+
+<BaseLayout title="Our Method | ProMap" description="Ground to Outcome: six steps, no templates." active="method">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our method</span>
+      <h1 class="display">Ground to Outcome:<br />six steps, no templates.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container timeline">
+      {methodSteps.map((step, index) => (
+        <article class:list={['step', { last: index === methodSteps.length - 1 }]}>
+          <span class="step-number">{step.number}</span>
+          <div>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="difference section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">How our approach differs</span>
+        <h2>Built for the mandate, not the template.</h2>
+      </div>
+      <div class="reveal-grid">
+        <article class="card"><h3>Multi-domain by design</h3><p>Policy, engineering, data and field research work together.</p></article>
+        <article class="card"><h3>Technology as a tool</h3><p>Technology is designed into the solution from day one, when it adds value.</p></article>
+        <article class="card"><h3>Every tier of government</h3><p>The same mandate discipline can work from state to local delivery.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>We bring the depth of a large consultancy and the field speed of a start-up.</h2>
+      <a class="btn btn-primary" href="/contact/">Discuss a mandate</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 470px;
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .page-hero .container { padding-block: 86px; }
+  .page-hero .eyebrow { color: var(--gold); }
+  .page-hero h1 { margin: 22px 0 0; font-size: clamp(3.4rem, 7vw, 6.5rem); }
+
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    left: 48px;
+    width: 1px;
+    content: "";
+    background: var(--line);
+  }
+
+  .step {
+    position: relative;
+    min-height: 210px;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+  }
+
+  .step-number {
+    position: relative;
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    color: var(--teal);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    font-size: .74rem;
+  }
+
+  .step h2 {
+    margin: 8px 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .step p {
+    max-width: 740px;
+    margin: 0;
+    color: var(--slate);
+    line-height: 1.75;
+  }
+
+  .difference {
+    background: #edf1f2;
+  }
+
+  .cta-band {
+    color: var(--white);
+    background: var(--teal);
+  }
+
+  .cta-band .container {
+    min-height: 320px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cta-band h2 {
+    max-width: 780px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+  }
+
+  @media (max-width: 700px) {
+    .timeline::before { left: 27px; }
+    .step { grid-template-columns: 70px 1fr; min-height: 250px; }
+    .cta-band .container { grid-template-columns: 1fr; align-content: center; }
+  }
+</style>

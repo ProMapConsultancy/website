@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const audiences = [
+  ['01', 'State ministries and departments', 'Policy, programme and institutional mandates'],
+  ['02', 'Missions, authorities and corporations', 'Cross-sector and time-bound public programmes'],
+  ['03', 'District administrations', 'Coordination and field implementation'],
+  ['04', 'Urban local bodies', 'Municipal planning, assets and services'],
+  ['05', 'Gram Panchayats and community institutions', 'Local resources and participatory delivery'],
+  ['06', 'Development partners and CSR foundations', 'Evidence, evaluation and outcome systems'],
+];
+---
+
+<BaseLayout title="Who We Serve | ProMap" description="Advisory and delivery support across every tier of government and public-purpose organisations." active="serve">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Who we serve</span>
+      <h1 class="display">Built for every tier of government.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container audience-grid">
+      {audiences.map(([number, title, text]) => (
+        <article>
+          <span>{number}</span>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="also section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Also in our ecosystem</span>
+        <h2>Public value also depends on delivery partners.</h2>
+      </div>
+      <div class="partner-row">
+        <p>Public sector undertakings</p>
+        <p>Banks</p>
+        <p>Independent statutory bodies</p>
+        <p>Multinational companies delivering government projects</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 470px;
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.88)),
+      repeating-linear-gradient(135deg, transparent 0 50px, rgba(255,255,255,.03) 50px 51px);
+  }
+
+  .page-hero .container { padding-block: 86px; }
+  .page-hero .eyebrow { color: var(--gold); }
+  .page-hero h1 { max-width: 900px; margin: 22px 0 0; font-size: clamp(3.5rem, 7vw, 6.5rem); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .audience-grid article {
+    min-height: 250px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 34px;
+  }
+
+  .audience-grid span { color: var(--teal); font-size: .72rem; }
+  .audience-grid h2 { margin: 52px 0 10px; font-family: var(--serif); font-size: 2rem; }
+  .audience-grid p { margin: 0; color: var(--slate); }
+
+  .also { background: #edf1f2; }
+  .partner-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #c9d4dc;
+  }
+
+  .partner-row p {
+    min-height: 150px;
+    margin: 0;
+    border-right: 1px solid #c9d4dc;
+    padding: 24px;
+    font-family: var(--serif);
+  }
+
+  @media (max-width: 760px) {
+    .audience-grid,
+    .partner-row { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { engagementModels } from '../data/engagementModels';
+---
+
+<BaseLayout title="Ways to Engage | ProMap" description="Strategy, programme management, monitoring, evaluation, project consultancy and turnaround support." active="engage">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Ways to engage</span>
+      <h1 class="display">Choose the model that fits the mandate.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container engagement-grid">
+      {engagementModels.map((model, index) => (
+        <article>
+          <span>0{index + 1}</span>
+          <h2>{model.title}</h2>
+          <p>{model.text}</p>
+          <div><strong>Suited to</strong><p>{model.suited}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="comparison section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Why clients choose us</span>
+        <h2>What changes when we enter a mandate.</h2>
+      </div>
+      <div class="comparison-table">
+        <p><span>A template carried from another state</span><strong>A solution built from ground reality</strong></p>
+        <p><span>One lens, usually finance or process</span><strong>Policy, engineering, data and field research together</strong></p>
+        <p><span>Reports that end at submission</span><strong>Support through implementation, with measured outcomes</strong></p>
+        <p><span>Technology bolted on at the end</span><strong>Technology designed into the solution from day one</strong></p>
+        <p><span>Senior partners in the pitch, juniors on the ground</span><strong>Founders who lead the field work themselves</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <p>We bring the depth of a large consultancy and the field speed of a start-up.</p>
+      <a class="btn btn-primary" href="/contact/">Discuss a mandate</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 470px;
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .page-hero .container { padding-block: 86px; }
+  .page-hero .eyebrow { color: var(--gold); }
+  .page-hero h1 { max-width: 960px; margin: 22px 0 0; font-size: clamp(3.5rem, 7vw, 6.5rem); }
+
+  .engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  .engagement-grid article {
+    min-height: 310px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 34px;
+  }
+
+  .engagement-grid article:nth-child(odd) { border-left: 1px solid var(--line); }
+  .engagement-grid span { color: var(--teal); font-size: .72rem; }
+  .engagement-grid h2 { margin: 28px 0 12px; font-family: var(--serif); font-size: 2rem; }
+  .engagement-grid article > p { max-width: 470px; color: var(--slate); line-height: 1.7; }
+  .engagement-grid div { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .engagement-grid div strong { color: var(--teal); font-size: .72rem; text-transform: uppercase; }
+  .engagement-grid div p { margin: 6px 0 0; font-size: .9rem; }
+
+  .comparison { background: #edf1f2; }
+
+  .comparison-table {
+    border-top: 1px solid #c9d4dc;
+  }
+
+  .comparison-table p {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    border-bottom: 1px solid #c9d4dc;
+  }
+
+  .comparison-table span,
+  .comparison-table strong {
+    padding: 22px 24px;
+  }
+
+  .comparison-table span { color: var(--slate); }
+  .comparison-table strong { color: var(--ink); border-left: 1px solid #c9d4dc; background: rgba(255,255,255,.6); }
+
+  .cta-band {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .cta-band .container {
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cta-band p {
+    max-width: 760px;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 4rem);
+  }
+
+  @media (max-width: 700px) {
+    .engagement-grid { grid-template-columns: 1fr; }
+    .engagement-grid article:nth-child(odd) { border-left: 0; }
+    .engagement-grid article { border-right: 0; }
+    .comparison-table p,
+    .cta-band .container { grid-template-columns: 1fr; }
+    .comparison-table strong { border-left: 0; border-top: 1px solid #c9d4dc; }
+  }
+</style>

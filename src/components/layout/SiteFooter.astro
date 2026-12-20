@@ -1,0 +1,95 @@
+---
+import { site } from '../../data/siteContent';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-main container">
+    <div>
+      <a class="footer-brand" href="/">ProMap</a>
+      <p>{site.tagline}</p>
+      <span>{site.signature}</span>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="/about/">About Us</a>
+      <a href="/practice-areas/">Practice Areas</a>
+      <a href="/our-method/">Our Method</a>
+      <a href="/ways-to-engage/">Ways to Engage</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© {year} ProMap</span>
+      <span>Government. Policy. Engineering. Data.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    color: #cbd8e3;
+    background: var(--ink-deep);
+  }
+
+  .footer-main {
+    min-height: 270px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    align-items: center;
+  }
+
+  .footer-brand {
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 2.2rem;
+  }
+
+  .footer-main p {
+    margin: 14px 0 4px;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.28rem;
+  }
+
+  .footer-main span {
+    font-size: .88rem;
+  }
+
+  .footer-main nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .footer-main nav a:hover {
+    color: var(--gold);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+
+  .footer-bottom .container {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .78rem;
+  }
+
+  @media (max-width: 680px) {
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 42px;
+      padding-block: 58px;
+    }
+
+    .footer-bottom .container {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { practiceAreas } from '../data/practiceAreas';
+---
+
+<BaseLayout title="Practice Areas | ProMap" description="Nine integrated practices across policy, planning, engineering, data and public outcomes." active="practice">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Practice areas</span>
+      <h1 class="display">Nine lenses.<br />One integrated team.</h1>
+    </div>
+  </section>
+
+  <nav class="practice-nav" aria-label="Practice areas">
+    <div class="container">
+      {practiceAreas.map((area) => (
+        <a href={`#${area.slug}`}>{area.number}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="areas">
+    {practiceAreas.map((area, index) => (
+      <article id={area.slug} class:list={['area', { alternate: index % 2 === 1 }]}>
+        <div class="container area-grid">
+          <div class="area-intro">
+            <span class="area-number">{area.number}</span>
+            <h2>{area.title}</h2>
+            <p class="positioning">{area.positioning}</p>
+            <p>{area.overview}</p>
+          </div>
+          <div class="services">
+            <h3>Services</h3>
+            <ul>
+              {area.services.map((service) => <li>{service}</li>)}
+            </ul>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <p class="eyebrow">A mandate rarely fits one practice</p>
+      <h2>Bring us the whole problem.</h2>
+      <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 450px;
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.88)),
+      repeating-linear-gradient(90deg, transparent 0 80px, rgba(255,255,255,.03) 80px 81px);
+  }
+
+  .page-hero .container { padding-block: 82px; }
+  .page-hero .eyebrow { color: var(--gold); }
+  .page-hero h1 {
+    margin: 20px 0 0;
+    font-size: clamp(3.5rem, 7vw, 6.6rem);
+  }
+
+  .practice-nav {
+    position: sticky;
+    z-index: 30;
+    top: 78px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(247,245,239,.96);
+  }
+
+  .practice-nav .container {
+    height: 54px;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+  }
+
+  .practice-nav a {
+    display: grid;
+    place-items: center;
+    border-right: 1px solid var(--line);
+    color: var(--teal);
+    font-size: .75rem;
+  }
+
+  .practice-nav a:first-child { border-left: 1px solid var(--line); }
+
+  .area {
+    scroll-margin-top: 132px;
+    padding-block: 92px;
+  }
+
+  .area:nth-child(even) { background: #edf1f2; }
+
+  .area-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+  }
+
+  .area-number {
+    color: var(--teal);
+    font-size: .78rem;
+    font-weight: 800;
+  }
+
+  .area h2 {
+    max-width: 560px;
+    margin: 24px 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1;
+  }
+
+  .area-intro p {
+    max-width: 550px;
+    color: var(--slate);
+    line-height: 1.75;
+  }
+
+  .area-intro .positioning {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.26rem;
+  }
+
+  .services {
+    align-self: end;
+  }
+
+  .services h3 {
+    margin: 0 0 14px;
+    color: var(--teal);
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .services ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services li {
+    border-top: 1px solid var(--line);
+    padding: 15px 0;
+  }
+
+  .cta-band {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .cta-band .container {
+    min-height: 320px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .cta-band .eyebrow {
+    grid-column: 1 / -1;
+    color: var(--gold);
+  }
+
+  .cta-band h2 {
+    margin: 12px 0;
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+  }
+
+  @media (max-width: 760px) {
+    .practice-nav { display: none; }
+    .area { scroll-margin-top: 78px; }
+    .area-grid { grid-template-columns: 1fr; gap: 38px; }
+    .area { padding-block: 72px; }
+    .cta-band .container { grid-template-columns: 1fr; align-content: center; gap: 20px; }
+  }
+</style>

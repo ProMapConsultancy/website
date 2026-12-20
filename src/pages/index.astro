@@ -1,0 +1,458 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { practiceAreas } from '../data/practiceAreas';
+---
+
+<BaseLayout title="ProMap | Governance, Engineered" active="home">
+  <section class="hero">
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="eyebrow">Government advisory and consulting</p>
+        <h1 class="display">Governance,<br /><em>Engineered.</em></h1>
+        <p class="hero-lede">We help state ministries, district administrations and local bodies turn public resources into measurable outcomes, joining policy insight, engineering discipline and data intelligence in one team.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="/practice-areas/">Explore our practices</a>
+        </div>
+        <p class="signature">From the Secretariat to the Last Mile.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of governance connected to local delivery">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="core">
+          <span>Policy</span>
+          <strong>One team</strong>
+          <span>Delivery</span>
+        </div>
+        <div class="node node-policy">Policy</div>
+        <div class="node node-engineering">Engineering</div>
+        <div class="node node-data">Data</div>
+        <div class="node node-ground">Ground</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem section">
+    <div class="container problem-grid">
+      <div class="section-heading">
+        <span class="eyebrow">The problem</span>
+        <h2>Ambition is not the missing resource.</h2>
+      </div>
+      <div class="problem-copy">
+        <p>Public institutions often have schemes, funds and ambition. What they need is greater precision across policy, engineering, field execution and evidence.</p>
+        <div class="problem-list">
+          <p><span>01</span>A lake is beautified, but not restored.</p>
+          <p><span>02</span>A heritage town attracts visitors, but not enough durable revenue.</p>
+          <p><span>03</span>A municipal plot remains idle despite clear public need.</p>
+          <p><span>04</span>Dashboards collect data but do not answer decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="beliefs section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Our point of view</span>
+        <h2>Five beliefs guide every mandate.</h2>
+      </div>
+      <div class="reveal-grid belief-grid">
+        <article class="card"><span>01</span><h3>Resources are rarely missing.</h3><p>They are misallocated.</p></article>
+        <article class="card"><span>02</span><h3>Best practice must be translated.</h3><p>Not transplanted.</p></article>
+        <article class="card"><span>03</span><h3>Engineering is a mindset.</h3><p>Not a department.</p></article>
+        <article class="card"><span>04</span><h3>Data is infrastructure.</h3><p>It must serve decisions.</p></article>
+        <article class="card"><span>05</span><h3>Dynamics change.</h3><p>Advice must change with them.</p></article>
+        <article class="card belief-cta"><p>Ground reality before the drawing board.</p><a class="btn btn-light" href="/our-method/">See our method</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="practices section">
+    <div class="container">
+      <div class="practice-heading">
+        <div class="section-heading">
+          <span class="eyebrow">Our practices</span>
+          <h2>Many lenses.<br />One mandate.</h2>
+        </div>
+        <a class="text-link" href="/practice-areas/">View all nine practices <span>→</span></a>
+      </div>
+      <div class="practice-grid">
+        {practiceAreas.map((area) => (
+          <a class="practice-card" href={`/practice-areas/#${area.slug}`}>
+            <span class="practice-number">{area.number}</span>
+            <h3>{area.title}</h3>
+            <p>{area.positioning}</p>
+            <span class="practice-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <p class="eyebrow">Start with the mandate</p>
+      <h2>Every district has a resource waiting for its highest use.</h2>
+      <p>Let us help you find it, design for it and deliver it.</p>
+      <a class="btn btn-primary" href="/contact/">Discuss a mandate <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: 650px;
+    display: grid;
+    align-items: center;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.90)),
+      repeating-linear-gradient(90deg, transparent 0 80px, rgba(255,255,255,.04) 80px 81px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+  }
+
+  .hero-copy {
+    padding-block: 86px 78px;
+  }
+
+  .hero .eyebrow {
+    color: #9dc7c4;
+  }
+
+  .hero h1 {
+    margin: 22px 0 26px;
+    font-size: clamp(4rem, 8vw, 7.4rem);
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero-lede {
+    max-width: 670px;
+    margin: 0;
+    color: #d4e0e9;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    line-height: 1.72;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .signature {
+    margin: 24px 0 0;
+    color: #aebfd0;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    justify-self: end;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+  }
+
+  .orbit {
+    position: absolute;
+    border: 1px solid rgba(232,173,98,.28);
+    border-radius: 50%;
+  }
+
+  .orbit-one { inset: 48px; }
+  .orbit-two { inset: 92px; }
+
+  .core {
+    position: absolute;
+    inset: 145px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: 1px solid rgba(232,173,98,.5);
+    border-radius: 50%;
+    background: rgba(9,29,49,.92);
+  }
+
+  .core strong {
+    color: var(--gold);
+    font-family: var(--serif);
+  }
+
+  .core span {
+    color: #9fc1c3;
+    font-size: .7rem;
+  }
+
+  .node {
+    position: absolute;
+    min-width: 92px;
+    padding: 11px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 2px;
+    background: var(--ink);
+    font-size: .78rem;
+  }
+
+  .node-policy { top: 18px; left: 164px; }
+  .node-engineering { right: -18px; top: 164px; }
+  .node-data { bottom: 18px; left: 164px; }
+  .node-ground { left: -18px; top: 164px; }
+
+  .problem {
+    background: var(--paper);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+  }
+
+  .problem-copy > p {
+    margin: 6px 0 32px;
+    color: var(--slate);
+    font-size: 1.15rem;
+    line-height: 1.75;
+  }
+
+  .problem-list p {
+    margin: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+  }
+
+  .problem-list span {
+    margin-right: 14px;
+    color: var(--teal);
+    font-family: var(--sans);
+    font-size: .72rem;
+  }
+
+  .beliefs {
+    background: #edf1f2;
+  }
+
+  .belief-grid .card > span {
+    color: var(--teal);
+    font-size: .75rem;
+  }
+
+  .belief-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--white);
+    background: var(--teal);
+  }
+
+  .belief-cta p {
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+  }
+
+  .practices {
+    background: var(--white);
+  }
+
+  .practice-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .text-link {
+    margin-bottom: 52px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ink);
+    font-weight: 800;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .practice-card {
+    position: relative;
+    min-height: 230px;
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    padding: 28px;
+    transition: 180ms ease;
+  }
+
+  .practice-card:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .practice-card:hover {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .practice-number {
+    color: var(--teal);
+    font-size: .72rem;
+  }
+
+  .practice-card h3 {
+    max-width: 260px;
+    margin: 24px 0 12px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+  }
+
+  .practice-card p {
+    max-width: 260px;
+    margin: 0;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .practice-card:hover p,
+  .practice-card:hover .practice-number {
+    color: #bdd3df;
+  }
+
+  .practice-arrow {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .cta-band {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .cta-inner {
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    align-content: center;
+    column-gap: 40px;
+  }
+
+  .cta-inner .eyebrow {
+    grid-column: 1 / -1;
+    color: var(--gold);
+  }
+
+  .cta-inner h2 {
+    max-width: 760px;
+    margin: 18px 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .cta-inner > p:not(.eyebrow) {
+    grid-row: 3;
+    color: #bdcddb;
+  }
+
+  .cta-inner .btn {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: end;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .problem-grid,
+    .practice-heading {
+      grid-template-columns: 1fr;
+    }
+
+    .problem-grid {
+      gap: 20px;
+    }
+
+    .practice-heading {
+      display: block;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin: -24px 0 34px;
+    }
+
+    .practice-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .practice-card:nth-child(3n) {
+      border-right: 1px solid var(--line);
+    }
+
+    .practice-card:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero h1 {
+      font-size: 3.7rem;
+    }
+
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .practice-card,
+    .practice-card:nth-child(2n),
+    .practice-card:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .cta-inner {
+      min-height: 430px;
+      grid-template-columns: 1fr;
+    }
+
+    .cta-inner .eyebrow,
+    .cta-inner h2,
+    .cta-inner > p:not(.eyebrow),
+    .cta-inner .btn {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .cta-inner .btn {
+      margin-top: 20px;
+      justify-self: start;
+    }
+  }
+</style>

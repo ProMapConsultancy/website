@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About ProMap | Governance, Engineered" description="ProMap begins with the officer, field worker and citizen before reaching the drawing board." active="about">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About us</span>
+      <h1 class="display">The officer, field worker and citizen come before the drawing board.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="section-heading">
+        <span class="eyebrow">Who we are</span>
+        <h2>A government-first advisory firm.</h2>
+      </div>
+      <div class="body-copy">
+        <p>ProMap brings policy judgement, engineering discipline, data intelligence and field execution into one team for public institutions.</p>
+        <p>We work across the life of a mandate: understanding the ground, tracing the policy, identifying existing resources, designing the intervention and supporting delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="belief-section section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">What we believe</span>
+        <h2>Public value is created by joining lenses.</h2>
+      </div>
+      <div class="belief-row">
+        <p>Policy must work in the field.</p>
+        <p>Engineering must serve public purpose.</p>
+        <p>Data must support decisions.</p>
+        <p>Implementation must remain measurable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container leadership">
+      <div class="section-heading">
+        <span class="eyebrow">Leadership</span>
+        <h2>Founders lead the work.</h2>
+      </div>
+      <div class="leader-grid">
+        <article class="leader-card">
+          <span class="role">01 / Governance, Technology and Public Systems</span>
+          <h3>Founder and Managing Partner</h3>
+          <p>Public-systems strategy and technology informed by work with government officers, field teams and decision-makers.</p>
+        </article>
+        <article class="leader-card">
+          <span class="role">02 / Engineering, Climate and Infrastructure</span>
+          <h3>Co-founder and Managing Partner</h3>
+          <p>Engineering experience spanning HVAC, chiller systems, data centre cooling, energy audits and industrial utilities.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="network section">
+    <div class="container network-grid">
+      <div>
+        <span class="eyebrow">How we work together</span>
+        <h2>One team, multiple disciplines.</h2>
+      </div>
+      <div class="network-list">
+        <p><strong>Policy and advisory</strong><span>Research, reform and programme design</span></p>
+        <p><strong>Engineering</strong><span>Design review, efficiency and delivery</span></p>
+        <p><strong>Data and technology</strong><span>Dashboards, field platforms and analysis</span></p>
+        <p><strong>Field and evaluation</strong><span>Ground study, surveys and outcomes</span></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 470px;
+    display: grid;
+    align-items: end;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, rgba(9,29,49,.96), rgba(16,42,67,.88)),
+      repeating-linear-gradient(135deg, transparent 0 40px, rgba(255,255,255,.03) 40px 41px);
+  }
+
+  .page-hero .container {
+    padding-block: 90px;
+  }
+
+  .page-hero .eyebrow { color: var(--gold); }
+
+  .page-hero h1 {
+    max-width: 900px;
+    margin: 22px 0 0;
+    font-size: clamp(3.2rem, 7vw, 6.3rem);
+  }
+
+  .about-grid,
+  .network-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+  }
+
+  .body-copy {
+    max-width: 620px;
+    color: var(--slate);
+    font-size: 1.12rem;
+    line-height: 1.78;
+  }
+
+  .belief-section {
+    background: var(--ink);
+  }
+
+  .belief-section .eyebrow { color: var(--gold); }
+  .belief-section h2 { color: var(--white); }
+
+  .belief-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,.16);
+  }
+
+  .belief-row p {
+    min-height: 140px;
+    margin: 0;
+    border-right: 1px solid rgba(255,255,255,.16);
+    padding: 28px 24px;
+    color: #d4e0e9;
+    font-family: var(--serif);
+    font-size: 1.22rem;
+  }
+
+  .leader-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .leader-card {
+    min-height: 310px;
+    border: 1px solid var(--line);
+    padding: 38px;
+    background: var(--white);
+  }
+
+  .leader-card .role {
+    color: var(--teal);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .leader-card h3 {
+    margin: 45px 0 18px;
+    font-family: var(--serif);
+    font-size: 2.1rem;
+  }
+
+  .leader-card p {
+    max-width: 520px;
+    color: var(--slate);
+    line-height: 1.75;
+  }
+
+  .network {
+    background: #edf1f2;
+  }
+
+  .network h2 {
+    margin: 16px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .network-list p {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    margin: 0;
+    border-top: 1px solid #c9d4dc;
+    padding: 18px 0;
+  }
+
+  .network-list span {
+    color: var(--slate);
+  }
+
+  @media (max-width: 760px) {
+    .about-grid,
+    .network-grid,
+    .leader-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .belief-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .network-list p {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

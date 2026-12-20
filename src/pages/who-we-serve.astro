@@ -25,7 +25,7 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
       {audiences.map(([number, title, text, icon]) => (
         <article>
           <span class="audience-top">
-            <span class="icon-shell"><Icon name={icon as AudienceIcon} size={24} /></span>
+            <span class="icon-shell"><Icon name={icon as AudienceIcon} size={32} /></span>
             <span>{number}</span>
           </span>
           <h2>{title}</h2>

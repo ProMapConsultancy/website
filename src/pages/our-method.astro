@@ -17,7 +17,7 @@ import { methodSteps } from '../data/methodSteps';
       {methodSteps.map((step, index) => (
         <article class:list={['step', { last: index === methodSteps.length - 1 }]}>
           <span class="step-number">
-            <Icon name={(['location', 'document', 'data', 'project', 'strategy', 'delivery'] as const)[index]} size={20} />
+            <Icon name={(['location', 'document', 'data', 'project', 'strategy', 'delivery'] as const)[index]} size={28} />
             <small>{step.number}</small>
           </span>
           <div>
@@ -88,8 +88,8 @@ import { methodSteps } from '../data/methodSteps';
   .step-number {
     position: relative;
     z-index: 2;
-    width: 56px;
-    height: 56px;
+    width: 68px;
+    height: 68px;
     display: grid;
     place-items: center;
     color: var(--teal);

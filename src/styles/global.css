@@ -214,8 +214,8 @@ select {
 }
 
 .icon-shell {
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 58px;
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--line);

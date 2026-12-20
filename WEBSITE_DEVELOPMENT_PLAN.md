@@ -6,8 +6,7 @@ for building the consulting firm's static website.\
 dated 18 December 2026). The PDF is referenced by this plan but was not
 found in the workspace and must be supplied before content implementation.\
 **Working brand line:** **Governance, Engineered.**\
-**Company name:** **ProMap** is the currently proposed name and must receive
-final written approval before public launch.
+**Company name:** **Pro Map Consultancy**
 
 ------------------------------------------------------------------------
 

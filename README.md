@@ -1,4 +1,4 @@
-# ProMap Static Website
+# Pro Map Consultancy Static Website
 
 A static government-advisory website built with Astro, TypeScript and Tailwind CSS.
 

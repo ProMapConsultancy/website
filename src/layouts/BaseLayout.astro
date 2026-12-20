@@ -39,3 +39,34 @@ const {
     <SiteFooter />
   </body>
 </html>
+
+<script>
+  document.documentElement.classList.add('motion-ready');
+
+  const targets = document.querySelectorAll(
+    '.section-heading, .card, .practice-card, .step, .leader-card, .engagement-grid article, .audience-grid article, .area-intro, .services'
+  );
+
+  targets.forEach((element, index) => {
+    element.setAttribute('data-reveal', '');
+    element.style.transitionDelay = `${(index % 4) * 70}ms`;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px' }
+    );
+
+    targets.forEach((target) => observer.observe(target));
+  } else {
+    targets.forEach((target) => target.classList.add('is-visible'));
+  }
+</script>

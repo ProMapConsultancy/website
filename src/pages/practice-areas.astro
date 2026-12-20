@@ -14,7 +14,9 @@ import { practiceAreas } from '../data/practiceAreas';
   <nav class="practice-nav" aria-label="Practice areas">
     <div class="container">
       {practiceAreas.map((area) => (
-        <a href={`#${area.slug}`}>{area.number}</a>
+        <a href={`#${area.slug}`} data-practice-link={area.slug}>
+          <span>{area.number}</span>
+        </a>
       ))}
     </div>
   </nav>
@@ -44,10 +46,73 @@ import { practiceAreas } from '../data/practiceAreas';
     <div class="container">
       <p class="eyebrow">A mandate rarely fits one practice</p>
       <h2>Bring us the whole problem.</h2>
-      <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
+      <button class="btn btn-primary" type="button" data-open-conversation>Start a Conversation <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const practiceLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-practice-link]')
+  );
+  const practiceSections = practiceLinks
+    .map((link) => document.getElementById(link.dataset.practiceLink ?? ''))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  const setActivePractice = (slug: string) => {
+    practiceLinks.forEach((link) => {
+      const active = link.dataset.practiceLink === slug;
+      link.classList.toggle('active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'true');
+        const navContainer = link.parentElement;
+        if (navContainer && window.innerWidth < 860) {
+          navContainer.scrollTo({
+            left: Math.max(0, link.offsetLeft - navContainer.clientWidth / 2 + link.clientWidth / 2),
+            behavior: 'smooth',
+          });
+        }
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if ('IntersectionObserver' in window && practiceSections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target.id) {
+          setActivePractice(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-132px 0px -48% 0px',
+        threshold: [0.15, 0.35, 0.55, 0.75],
+      }
+    );
+
+    practiceSections.forEach((section) => observer.observe(section));
+  }
+
+  practiceLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link.dataset.practiceLink) {
+        setActivePractice(link.dataset.practiceLink);
+      }
+    });
+  });
+
+  const hashSlug = window.location.hash.slice(1);
+  if (practiceSections.some((section) => section.id === hashSlug)) {
+    setActivePractice(hashSlug);
+  } else if (practiceSections[0]) {
+    setActivePractice(practiceSections[0].id);
+  }
+</script>
 
 <style>
   .page-hero {
@@ -85,9 +150,32 @@ import { practiceAreas } from '../data/practiceAreas';
     border-right: 1px solid var(--line);
     color: var(--teal);
     font-size: .75rem;
+    transition: 180ms ease;
   }
 
   .practice-nav a:first-child { border-left: 1px solid var(--line); }
+
+  .practice-nav a span {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    font-weight: 800;
+    transition: 180ms ease;
+  }
+
+  .practice-nav a.active {
+    color: var(--pure-white);
+    background: var(--midnight-blue);
+  }
+
+  .practice-nav a.active span {
+    color: var(--midnight-blue);
+    border-color: var(--muted-copper);
+    background: var(--muted-copper);
+  }
 
   .area {
     scroll-margin-top: 132px;

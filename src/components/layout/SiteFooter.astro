@@ -1,4 +1,6 @@
 ---
+import BrandLogo from '../common/BrandLogo.astro';
+
 import { site } from '../../data/siteContent';
 const year = new Date().getFullYear();
 ---
@@ -6,7 +8,9 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="footer-main container">
     <div>
-      <a class="footer-brand" href="/">Pro Map Consultancy</a>
+      <a class="footer-brand" href="/" aria-label="Pro Map Consultancy home">
+        <BrandLogo inverse />
+      </a>
       <p>{site.tagline}</p>
       <span>{site.signature}</span>
     </div>
@@ -41,9 +45,7 @@ const year = new Date().getFullYear();
   }
 
   .footer-brand {
-    color: var(--white);
-    font-family: var(--serif);
-    font-size: 2.2rem;
+    display: inline-flex;
   }
 
   .footer-main p {

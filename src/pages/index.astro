@@ -11,14 +11,55 @@ import { practiceAreas } from '../data/practiceAreas';
         <h1 class="display">Governance,<br /><em>Engineered.</em></h1>
         <p class="hero-lede">We help state ministries, district administrations and local bodies turn public resources into measurable outcomes, by joining policy insight, engineering discipline and data intelligence in one team.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
+          <button class="btn btn-primary" type="button" data-open-conversation>Start a Conversation <span aria-hidden="true">↗</span></button>
           <a class="btn btn-secondary" href="/practice-areas/">Explore Our Practices</a>
         </div>
         <p class="signature">From the Secretariat to the Last Mile.</p>
       </div>
       <figure class="hero-visual">
-        <img src="/images/hero-infrastructure.jpg" alt="Historic Indian public monument reflected in water" width="1600" height="1067" fetchpriority="high" />
-        <figcaption>Public heritage and infrastructure</figcaption>
+        <div class="governance-animation" aria-label="Animated system connecting policy, engineering, data and public impact">
+          <div class="cinematic-light" aria-hidden="true"></div>
+          <div class="signal-sweep" aria-hidden="true"></div>
+          <div class="orbital-grid" aria-hidden="true"></div>
+          <div class="axis axis-horizontal" aria-hidden="true"></div>
+          <div class="axis axis-vertical" aria-hidden="true"></div>
+          <div class="flow-ring flow-ring-one" aria-hidden="true"></div>
+          <div class="flow-ring flow-ring-two" aria-hidden="true"></div>
+          <div class="governance-core" aria-hidden="true">
+            <span>Public</span>
+            <strong>Impact</strong>
+          </div>
+          <div class="process-node node-policy">
+            <span>01</span>
+            <strong>Policy</strong>
+          </div>
+          <div class="process-node node-engineering">
+            <span>02</span>
+            <strong>Engineering</strong>
+          </div>
+          <div class="process-node node-data">
+            <span>03</span>
+            <strong>Data</strong>
+          </div>
+          <div class="process-node node-delivery">
+            <span>04</span>
+            <strong>Delivery</strong>
+          </div>
+          <svg class="connection-map" viewBox="0 0 500 510" aria-hidden="true">
+            <path class="connection-line line-policy" d="M95 250C165 250 150 140 250 140" />
+            <path class="connection-line line-engineering" d="M250 140C350 140 335 250 405 250" />
+            <path class="connection-line line-data" d="M405 250C335 250 350 370 250 370" />
+            <path class="connection-line line-delivery" d="M250 370C150 370 165 250 95 250" />
+          </svg>
+          <div class="stage-rail" aria-hidden="true">
+            <div class="stage is-active"><span>01</span><small>Understand</small></div>
+            <div class="stage"><span>02</span><small>Engineer</small></div>
+            <div class="stage"><span>03</span><small>Mobilise</small></div>
+            <div class="stage"><span>04</span><small>Measure</small></div>
+          </div>
+        </div>
+        <div class="system-status"><span></span> Ground to outcome</div>
+        <figcaption>Integrated governance system</figcaption>
       </figure>
     </div>
   </section>
@@ -94,19 +135,21 @@ import { practiceAreas } from '../data/practiceAreas';
       <p class="eyebrow">Start with the mandate</p>
       <h2>Every district has a resource waiting for its highest use.</h2>
       <p>Let us help you find it, design for it and deliver it.</p>
-      <a class="btn btn-primary" href="/contact/">Discuss a Mandate <span aria-hidden="true">↗</span></a>
+      <button class="btn btn-primary" type="button" data-open-conversation>Start a Conversation <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    min-height: 680px;
+    min-height: 720px;
     display: grid;
     align-items: center;
     color: var(--white);
     background:
+      radial-gradient(circle at 82% 18%, rgba(215,166,107,.10), transparent 18%),
       var(--primary-navy);
+    overflow: hidden;
   }
 
   .hero-grid {
@@ -171,27 +214,312 @@ import { practiceAreas } from '../data/practiceAreas';
   .hero-visual {
     position: relative;
     width: 100%;
-    height: 510px;
+    height: 560px;
     margin: 0;
     justify-self: end;
     border: 1px solid rgba(255,255,255,.18);
     border-radius: var(--radius-md);
     overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(232,241,239,.10) 0 8%, transparent 8.5%),
+      linear-gradient(145deg, var(--deep-blue), var(--midnight-blue));
     box-shadow: 0 28px 70px rgba(5,20,35,.28);
   }
 
-  .hero-visual img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-  }
-
-  .hero-visual::after {
+  .governance-animation {
     position: absolute;
     inset: 0;
+  }
+
+  .cinematic-light {
+    position: absolute;
+    z-index: 0;
+    width: 380px;
+    height: 380px;
+    top: 44%;
+    left: 50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,241,239,.13), rgba(22,124,117,.06) 38%, transparent 70%);
+    transform: translate(-50%, -50%);
+    filter: blur(3px);
+  }
+
+  .signal-sweep {
+    position: absolute;
+    z-index: 2;
+    width: 1px;
+    height: 92%;
+    top: 4%;
+    left: 14%;
+    background: linear-gradient(180deg, transparent, rgba(215,166,107,.82), transparent);
+    box-shadow: 0 0 16px rgba(215,166,107,.34);
+  }
+
+  .orbital-grid {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(232,241,239,.10);
+    background-image:
+      linear-gradient(rgba(232,241,239,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,241,239,.07) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 50%, black 10%, transparent 68%);
+  }
+
+  .axis {
+    position: absolute;
+    z-index: 1;
+    background: rgba(232,241,239,.12);
+  }
+
+  .axis-horizontal {
+    top: 50%;
+    right: 8%;
+    left: 8%;
+    height: 1px;
+  }
+
+  .axis-vertical {
+    top: 8%;
+    bottom: 8%;
+    left: 50%;
+    width: 1px;
+  }
+
+  .flow-ring {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(215,166,107,.32);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .flow-ring-one {
+    width: 290px;
+    height: 290px;
+  }
+
+  .flow-ring-two {
+    width: 390px;
+    height: 390px;
+    border-style: dashed;
+  }
+
+  .governance-core {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    width: 126px;
+    height: 126px;
+    display: grid;
+    place-content: center;
+    border: 1px solid rgba(232,241,239,.38);
+    border-radius: 50%;
+    color: var(--pure-white);
+    background: rgba(16,43,63,.94);
+    box-shadow: 0 0 0 10px rgba(232,241,239,.04);
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .governance-core span {
+    color: var(--pale-teal);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .governance-core strong {
+    margin-top: 3px;
+    font-family: var(--heading-font);
+    font-size: 1.08rem;
+  }
+
+  .process-node {
+    position: absolute;
+    z-index: 5;
+    width: 118px;
+    min-height: 68px;
+    display: grid;
+    align-content: center;
+    border: 1px solid rgba(232,241,239,.28);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    background: rgba(16,43,63,.88);
+  }
+
+  .process-node span {
+    color: var(--muted-copper);
+    font-size: .64rem;
+    font-weight: 800;
+  }
+
+  .process-node strong {
+    margin-top: 4px;
+    color: var(--pure-white);
+    font-family: var(--heading-font);
+    font-size: .82rem;
+  }
+
+  .node-policy { top: 22%; left: 5%; }
+  .node-engineering { top: 22%; right: 5%; }
+  .node-data { bottom: 18%; left: 5%; }
+  .node-delivery { right: 5%; bottom: 18%; }
+
+  .connection-map {
+    position: absolute;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+
+  .connection-line {
+    fill: none;
+    stroke: var(--muted-copper);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 4 8;
+  }
+
+  .stage-rail {
+    position: absolute;
+    z-index: 6;
+    right: 28px;
+    bottom: 64px;
+    left: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(232,241,239,.16);
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .stage::before {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 5px;
+    height: 5px;
     content: "";
-    background: linear-gradient(180deg, transparent 55%, rgba(16,43,63,.62));
+    border-radius: 50%;
+    background: var(--pale-teal);
+  }
+
+  .stage span {
+    color: var(--muted-copper);
+    font-size: .62rem;
+    font-weight: 800;
+  }
+
+  .stage small {
+    color: rgba(232,241,239,.82);
+    font-size: .62rem;
+    letter-spacing: .04em;
+  }
+
+  .system-status {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(232,241,239,.38);
+    border-radius: 999px;
+    padding: 8px 11px;
+    color: var(--pure-white);
+    background: rgba(16,43,63,.78);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .system-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted-copper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes signal-scan {
+      0% { left: 8%; opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { left: 92%; opacity: 0; }
+    }
+
+    @keyframes stage-cycle {
+      0%, 18% { border-color: var(--muted-copper); background: rgba(215,166,107,.14); }
+      25%, 100% { border-color: rgba(232,241,239,.28); background: rgba(16,43,63,.88); }
+    }
+
+    @keyframes rail-progress {
+      0% { box-shadow: -200px 0 18px rgba(215,166,107,.8); }
+      100% { box-shadow: 420px 0 18px rgba(215,166,107,.8); }
+    }
+
+    .signal-sweep {
+      animation: signal-scan 7s ease-in-out infinite;
+    }
+
+    .cinematic-light {
+      animation: core-breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes ring-orbit {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes outer-orbit {
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    @keyframes route-flow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @keyframes core-breathe {
+      0%, 100% { box-shadow: 0 0 0 10px rgba(232,241,239,.04); }
+      50% { box-shadow: 0 0 0 18px rgba(232,241,239,.02); }
+    }
+
+    @keyframes node-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes status-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(215,166,107,.32); }
+      50% { box-shadow: 0 0 0 5px rgba(215,166,107,0); }
+    }
+
+    .flow-ring-one { animation: ring-orbit 18s linear infinite; }
+    .flow-ring-two { animation: outer-orbit 28s linear infinite; }
+    .connection-line { animation: route-flow 2.8s linear infinite; }
+    .governance-core { animation: core-breathe 4s ease-in-out infinite; }
+    .stage:nth-child(1) { animation: stage-cycle 12s ease-in-out infinite; }
+    .stage:nth-child(2) { animation: stage-cycle 12s 3s ease-in-out infinite; }
+    .stage:nth-child(3) { animation: stage-cycle 12s 6s ease-in-out infinite; }
+    .stage:nth-child(4) { animation: stage-cycle 12s 9s ease-in-out infinite; }
+    .node-policy { animation: node-float 5s ease-in-out infinite; }
+    .node-engineering { animation: node-float 5s 500ms ease-in-out infinite; }
+    .node-data { animation: node-float 5s 1000ms ease-in-out infinite; }
+    .node-delivery { animation: node-float 5s 1500ms ease-in-out infinite; }
+    .system-status span { animation: status-pulse 2.2s ease-in-out infinite; }
   }
 
   .hero-visual figcaption {
@@ -472,6 +800,26 @@ import { practiceAreas } from '../data/practiceAreas';
     .hero-visual {
       height: 300px;
       margin-bottom: 40px;
+    }
+
+    .process-node {
+      width: 92px;
+      min-height: 58px;
+      padding: 8px;
+    }
+
+    .process-node strong {
+      font-size: .72rem;
+    }
+
+    .stage-rail {
+      right: 14px;
+      bottom: 18px;
+      left: 14px;
+    }
+
+    .stage small {
+      display: none;
     }
 
     .proof-grid {

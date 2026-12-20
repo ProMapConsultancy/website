@@ -1,4 +1,6 @@
 ---
+import BrandLogo from '../common/BrandLogo.astro';
+
 const { active = '' } = Astro.props;
 const links = [
   ['/', 'Home', 'home'],
@@ -14,11 +16,10 @@ const links = [
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Pro Map Consultancy home">
-      <span class="brand-mark" aria-hidden="true">P</span>
-      <span>Pro Map Consultancy</span>
+      <BrandLogo />
     </a>
 
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
       <span></span><span></span>
       <span class="sr-only">Open navigation</span>
     </button>
@@ -29,7 +30,7 @@ const links = [
           {label}
         </a>
       ))}
-      <a class="nav-cta" href="/contact/">Discuss a Mandate</a>
+      <button class="nav-cta" type="button" data-open-conversation>Start a Conversation</button>
     </nav>
   </div>
 </header>
@@ -62,17 +63,6 @@ const links = [
     font-family: var(--heading-font);
     font-size: 1.35rem;
     font-weight: 700;
-  }
-
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    color: var(--white);
-    border-radius: 2px 14px 2px 2px;
-    border-bottom: 3px solid var(--muted-copper);
-    background: var(--primary-navy);
   }
 
   .primary-nav {
@@ -117,7 +107,9 @@ const links = [
     padding-inline: 16px;
     color: var(--white);
     border-radius: var(--radius-sm);
+    border: 0;
     background: var(--secondary-teal);
+    cursor: pointer;
   }
 
   .menu-button,
@@ -174,12 +166,17 @@ const links = [
       right: 0;
       bottom: 0;
       left: 0;
+      width: 100%;
+      height: calc(100dvh - 78px);
+      min-height: calc(100vh - 78px);
       display: none;
       align-content: start;
       gap: 0;
-      padding: 28px 16px;
+      box-sizing: border-box;
+      padding: 16px 16px max(28px, env(safe-area-inset-bottom));
       background: var(--paper);
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .primary-nav.open {
@@ -194,10 +191,15 @@ const links = [
       font-size: 1rem;
     }
 
+    .primary-nav a::after {
+      display: none;
+    }
+
     .primary-nav .nav-cta {
       justify-content: center;
       margin-top: 18px;
       border: 0;
+      border-radius: var(--radius-sm);
     }
   }
 </style>
@@ -206,10 +208,27 @@ const links = [
   const button = document.querySelector<HTMLButtonElement>('.menu-button');
   const nav = document.querySelector<HTMLElement>('.primary-nav');
 
+  const setMenuOpen = (open: boolean) => {
+    if (!button || !nav) return;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  };
+
   button?.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    nav?.classList.toggle('open', !open);
-    document.body.classList.toggle('menu-open', !open);
+    setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) setMenuOpen(false);
   });
 </script>

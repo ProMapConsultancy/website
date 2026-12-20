@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
+import ConversationDialog from '../components/common/ConversationDialog.astro';
 import { site } from '../data/siteContent';
 
 interface Props {
@@ -40,10 +41,30 @@ const {
       <slot />
     </main>
     <SiteFooter />
+    <ConversationDialog />
   </body>
 </html>
 
 <script>
+  const conversationDialog = document.querySelector<HTMLDialogElement>('#conversation-dialog');
+
+  document.querySelectorAll<HTMLElement>('[data-open-conversation]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (conversationDialog && !conversationDialog.open) {
+        conversationDialog.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-close-conversation]').forEach((trigger) => {
+    trigger.addEventListener('click', () => conversationDialog?.close());
+  });
+
+  conversationDialog?.addEventListener('click', (event) => {
+    if (event.target === conversationDialog) conversationDialog.close();
+  });
+
   document.documentElement.classList.add('motion-ready');
 
   const targets = document.querySelectorAll(

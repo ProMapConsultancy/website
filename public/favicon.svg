@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#102a43"/>
-  <path d="M15 47V17h8v22h20v8H15zm26-30h8v21h-8V17z" fill="#f4b860"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pro Map Consultancy">
+  <rect width="64" height="64" rx="12" fill="#102B3F"/>
+  <path d="M14 48V16H34C42.8365 16 50 23.1634 50 32C50 40.8366 42.8365 48 34 48H14Z" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M24 38V26H34C37.3137 26 40 28.6863 40 32C40 35.3137 37.3137 38 34 38H24Z" fill="#167C75"/>
+  <circle cx="48" cy="48" r="5" fill="#D7A66B" stroke="#102B3F" stroke-width="3"/>
 </svg>

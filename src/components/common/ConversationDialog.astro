@@ -1,0 +1,217 @@
+---
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+---
+
+<dialog class="conversation-dialog" id="conversation-dialog" aria-labelledby="conversation-title">
+  <div class="dialog-shell">
+    <button class="dialog-close" type="button" data-close-conversation aria-label="Close conversation form">
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <div class="dialog-heading">
+      <span>Mandate enquiry</span>
+      <h2 id="conversation-title">Start a Conversation</h2>
+      <p>Share the essentials of the challenge you want to move forward.</p>
+    </div>
+
+    {formEndpoint ? (
+      <form class="dialog-form" action={formEndpoint} method="POST">
+        <label>
+          Name
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          Organisation
+          <input type="text" name="organisation" autocomplete="organization" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>
+          Mandate location
+          <input type="text" name="location" placeholder="State, district or region" required />
+        </label>
+        <label class="dialog-message">
+          Mandate, challenge and intended timeline
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <label class="dialog-consent">
+          <input type="checkbox" name="consent" required />
+          <span>I consent to being contacted about this enquiry.</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button>
+      </form>
+    ) : (
+      <div class="dialog-unavailable">
+        <span>Enquiry routing not configured</span>
+        <p>Details can be prepared here, but an approved secure form destination is required before submission.</p>
+        <form class="dialog-form" aria-label="Prepare mandate details">
+          <label>
+            Name
+            <input type="text" name="name" autocomplete="name" />
+          </label>
+          <label>
+            Organisation
+            <input type="text" name="organisation" autocomplete="organization" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" />
+          </label>
+          <label class="dialog-message">
+            Mandate or challenge
+            <textarea name="message" rows="4"></textarea>
+          </label>
+          <a class="btn btn-secondary" href="/contact/">View contact details</a>
+        </form>
+      </div>
+    )}
+  </div>
+</dialog>
+
+<style>
+  .conversation-dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 0;
+    color: var(--deep-ink);
+    background: transparent;
+    overflow: visible;
+  }
+
+  .conversation-dialog::backdrop {
+    background: rgba(16,43,63,.78);
+    backdrop-filter: blur(8px);
+  }
+
+  .dialog-shell {
+    position: relative;
+    max-height: calc(100dvh - 32px);
+    border: 1px solid var(--soft-grey);
+    border-radius: var(--radius-md);
+    padding: 38px;
+    background: var(--warm-ivory);
+    overflow-y: auto;
+  }
+
+  .dialog-close {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--soft-grey);
+    border-radius: 50%;
+    color: var(--midnight-blue);
+    background: var(--pure-white);
+    cursor: pointer;
+  }
+
+  .dialog-close span {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .dialog-heading {
+    margin-bottom: 24px;
+    padding-right: 44px;
+  }
+
+  .dialog-heading > span,
+  .dialog-unavailable > span {
+    color: var(--forest-teal);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .dialog-heading h2 {
+    margin: 8px 0;
+    color: var(--midnight-blue);
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+
+  .dialog-heading p,
+  .dialog-unavailable p {
+    margin: 0;
+    color: var(--slate);
+  }
+
+  .dialog-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .dialog-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--slate);
+    font-size: .78rem;
+    font-weight: 800;
+  }
+
+  .dialog-form input,
+  .dialog-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--soft-grey);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    color: var(--deep-ink);
+    background: var(--pure-white);
+  }
+
+  .dialog-message,
+  .dialog-consent,
+  .dialog-form > .btn,
+  .dialog-unavailable .dialog-form > .btn {
+    grid-column: 1 / -1;
+  }
+
+  .dialog-consent {
+    grid-template-columns: 18px 1fr;
+    align-items: start;
+    font-weight: 500;
+  }
+
+  .dialog-consent input {
+    width: 18px;
+  }
+
+  .dialog-form > .btn {
+    justify-self: start;
+    border: 0;
+  }
+
+  .dialog-unavailable {
+    display: grid;
+    gap: 12px;
+  }
+
+  @media (max-width: 620px) {
+    .dialog-shell {
+      padding: 28px 18px;
+    }
+
+    .dialog-form {
+      grid-template-columns: 1fr;
+    }
+
+    .dialog-message,
+    .dialog-consent,
+    .dialog-form > .btn,
+    .dialog-unavailable .dialog-form > .btn {
+      grid-column: 1;
+    }
+  }
+</style>

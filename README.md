@@ -40,11 +40,12 @@ text and data-handling notice must receive approval.
 ### GitHub Pages
 
 1. Confirm the public domain.
-2. Set `site` in `astro.config.mjs`.
-3. Set `base` in `astro.config.mjs` only for a repository-subpath deployment.
-4. Use the included GitHub Actions workflow or another supported Pages deployment.
-5. Configure HTTPS and, for a custom domain, DNS settings.
-6. Verify direct routes, assets, metadata and `/404.html`.
+2. In the repository settings, open **Pages** and set **Build and deployment** to **GitHub Actions**.
+3. Set `site` in `astro.config.mjs`.
+4. Set `base` in `astro.config.mjs` only for a repository-subpath deployment.
+5. Use the included GitHub Actions workflow or another supported Pages deployment.
+6. Configure HTTPS and, for a custom domain, DNS settings.
+7. Verify direct routes, assets, metadata and `/404.html`.
 
 No backend or database is required.
 

@@ -322,6 +322,7 @@ select {
   .practice-card:hover .icon-shell,
   .engagement-grid article:hover .icon-shell,
   .audience-grid article:hover .icon-shell,
+  .audience-grid article:hover .audience-icon-shell,
   .area:hover .icon-shell {
     color: var(--midnight-blue);
     border-color: var(--muted-copper);

@@ -25,8 +25,11 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
       {audiences.map(([number, title, text, icon]) => (
         <article>
           <span class="audience-top">
-            <span class="icon-shell"><Icon name={icon as AudienceIcon} size={32} /></span>
-            <span>{number}</span>
+            <span class="audience-icon-shell" aria-hidden="true">
+              <span class="audience-icon-ring"></span>
+              <Icon name={icon as AudienceIcon} size={64} />
+            </span>
+            <span class="audience-number">{number}</span>
           </span>
           <h2>{title}</h2>
           <p>{text}</p>
@@ -42,10 +45,10 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
         <h2>Public value also depends on delivery partners.</h2>
       </div>
       <div class="partner-row">
-        <p>Public sector undertakings</p>
-        <p>Banks</p>
-        <p>Independent statutory bodies</p>
-        <p>Multinational companies delivering government projects</p>
+        <p><span class="partner-icon"><Icon name="building" size={38} /></span><span>Public sector undertakings</span></p>
+        <p><span class="partner-icon"><Icon name="policy" size={38} /></span><span>Banks</span></p>
+        <p><span class="partner-icon"><Icon name="assessment" size={38} /></span><span>Independent statutory bodies</span></p>
+        <p><span class="partner-icon"><Icon name="project" size={38} /></span><span>Multinational companies delivering government projects</span></p>
       </div>
     </div>
   </section>
@@ -57,7 +60,9 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
     display: grid;
     align-items: end;
     color: var(--white);
-    background: var(--primary-navy);
+    background:
+      radial-gradient(circle at 82% 20%, rgba(215,166,107,.12), transparent 24%),
+      var(--primary-navy);
   }
 
   .page-hero .container { padding-block: 86px; }
@@ -66,26 +71,131 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
 
   .audience-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
   }
 
   .audience-grid article {
-    min-height: 250px;
+    position: relative;
+    min-height: 390px;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    padding: 34px;
+    padding: 38px;
+    overflow: hidden;
+  }
+
+  .audience-grid article::after {
+    position: absolute;
+    right: -70px;
+    bottom: -110px;
+    width: 220px;
+    height: 220px;
+    content: "";
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    opacity: .7;
   }
 
   .audience-grid span { color: var(--teal); font-size: .72rem; }
   .audience-top {
+    position: relative;
+    height: 150px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
   }
-  .audience-grid h2 { margin: 52px 0 10px; font-family: var(--serif); font-size: 2rem; }
-  .audience-grid p { margin: 0; color: var(--slate); }
+
+  .audience-icon-shell {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--teal);
+    background:
+      radial-gradient(circle, var(--white) 0 48%, var(--pale-teal) 49% 100%);
+    box-shadow: 0 18px 38px rgba(16,43,63,.08);
+  }
+
+  .audience-icon-ring {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(22,124,117,.38);
+    border-radius: 50%;
+  }
+
+  .audience-icon-shell :global(.icon) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .audience-number {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--teal);
+    background: var(--white);
+  }
+
+  .audience-grid h2 {
+    position: relative;
+    z-index: 2;
+    max-width: 300px;
+    margin: 22px 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+    line-height: 1.12;
+  }
+
+  .audience-grid p {
+    position: relative;
+    z-index: 2;
+    max-width: 300px;
+    margin: 0;
+    color: var(--slate);
+  }
+
+  .audience-grid article {
+    transition:
+      transform 220ms ease,
+      background 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .audience-grid article:hover {
+    z-index: 2;
+    background: var(--white);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .audience-icon-shell,
+  .audience-icon-ring {
+    transition:
+      transform 320ms cubic-bezier(.2,.7,.2,1),
+      border-color 220ms ease,
+      background 220ms ease;
+  }
+
+  .audience-grid article:hover .audience-icon-shell {
+    border-color: var(--muted-copper);
+    background:
+      radial-gradient(circle, var(--white) 0 48%, rgba(215,166,107,.32) 49% 100%);
+    transform: translateY(-5px) rotate(-3deg);
+  }
+
+  .audience-grid article:hover .audience-icon-ring {
+    border-color: var(--muted-copper);
+    transform: rotate(180deg);
+  }
 
   .also { background: var(--light-teal); }
   .partner-row {
@@ -98,12 +208,43 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
     min-height: 150px;
     margin: 0;
     border-right: 1px solid var(--light-border);
+    display: grid;
+    grid-template-rows: 58px 1fr;
+    gap: 18px;
+    align-content: center;
     padding: 24px;
     font-family: var(--serif);
+  }
+
+  .partner-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--teal);
+    background: var(--white);
+  }
+
+  @media (max-width: 1060px) {
+    .audience-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 760px) {
     .audience-grid,
     .partner-row { grid-template-columns: 1fr; }
+    .audience-grid article {
+      min-height: 330px;
+    }
+    .audience-top {
+      height: 140px;
+    }
+    .audience-icon-shell {
+      width: 124px;
+      height: 124px;
+    }
   }
 </style>

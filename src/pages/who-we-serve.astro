@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
 const audiences = [
-  ['01', 'State ministries and departments', 'Policy, programme and institutional mandates'],
-  ['02', 'Missions, authorities and corporations', 'Cross-sector and time-bound public programmes'],
-  ['03', 'District administrations', 'Coordination and field implementation'],
-  ['04', 'Urban local bodies', 'Municipal planning, assets and services'],
-  ['05', 'Gram Panchayats and community institutions', 'Local resources and participatory delivery'],
-  ['06', 'Development partners and CSR foundations', 'Evidence, evaluation and outcome systems'],
+  ['01', 'State ministries and departments', 'Policy, programme and institutional mandates', 'policy'],
+  ['02', 'Missions, authorities and corporations', 'Cross-sector and time-bound public programmes', 'building'],
+  ['03', 'District administrations', 'Coordination and field implementation', 'location'],
+  ['04', 'Urban local bodies', 'Municipal planning, assets and services', 'building'],
+  ['05', 'Gram Panchayats and community institutions', 'Local resources and participatory delivery', 'users'],
+  ['06', 'Development partners and CSR foundations', 'Evidence, evaluation and outcome systems', 'assessment'],
 ];
+type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
 ---
 
 <BaseLayout title="Who We Serve | Pro Map Consultancy" description="Advisory and delivery support across every tier of government and public-purpose organisations." active="serve">
@@ -20,9 +22,12 @@ const audiences = [
 
   <section class="section">
     <div class="container audience-grid">
-      {audiences.map(([number, title, text]) => (
+      {audiences.map(([number, title, text, icon]) => (
         <article>
-          <span>{number}</span>
+          <span class="audience-top">
+            <span class="icon-shell"><Icon name={icon as AudienceIcon} size={24} /></span>
+            <span>{number}</span>
+          </span>
           <h2>{title}</h2>
           <p>{text}</p>
         </article>
@@ -74,6 +79,11 @@ const audiences = [
   }
 
   .audience-grid span { color: var(--teal); font-size: .72rem; }
+  .audience-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
   .audience-grid h2 { margin: 52px 0 10px; font-family: var(--serif); font-size: 2rem; }
   .audience-grid p { margin: 0; color: var(--slate); }
 

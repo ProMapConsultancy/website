@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
 import { practiceAreas } from '../data/practiceAreas';
 ---
 
@@ -26,7 +27,10 @@ import { practiceAreas } from '../data/practiceAreas';
       <article id={area.slug} class:list={['area', { alternate: index % 2 === 1 }]}>
         <div class="container area-grid">
           <div class="area-intro">
-            <span class="area-number">{area.number}</span>
+            <span class="area-heading-icon">
+              <span class="icon-shell"><Icon name={area.icon} size={26} /></span>
+              <span class="area-number">{area.number}</span>
+            </span>
             <h2>{area.title}</h2>
             <p class="positioning">{area.positioning}</p>
             <p>{area.overview}</p>
@@ -188,6 +192,12 @@ import { practiceAreas } from '../data/practiceAreas';
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 90px;
+  }
+
+  .area-heading-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .area-number {

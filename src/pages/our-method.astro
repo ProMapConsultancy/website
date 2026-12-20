@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
 import { methodSteps } from '../data/methodSteps';
 ---
 
@@ -15,7 +16,10 @@ import { methodSteps } from '../data/methodSteps';
     <div class="container timeline">
       {methodSteps.map((step, index) => (
         <article class:list={['step', { last: index === methodSteps.length - 1 }]}>
-          <span class="step-number">{step.number}</span>
+          <span class="step-number">
+            <Icon name={(['location', 'document', 'data', 'project', 'strategy', 'delivery'] as const)[index]} size={20} />
+            <small>{step.number}</small>
+          </span>
           <div>
             <h2>{step.title}</h2>
             <p>{step.text}</p>
@@ -93,6 +97,15 @@ import { methodSteps } from '../data/methodSteps';
     border-radius: 50%;
     background: var(--paper);
     font-size: .74rem;
+  }
+
+  .step-number {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step-number small {
+    font-size: .58rem;
   }
 
   .step h2 {

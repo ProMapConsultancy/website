@@ -1,8 +1,10 @@
 ---
+import Icon from './Icon.astro';
+
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 ---
 
-<dialog class="conversation-dialog" id="conversation-dialog" aria-labelledby="conversation-title">
+<dialog class="conversation-dialog" id="conversation-dialog" role="dialog" aria-modal="true" aria-labelledby="conversation-title">
   <div class="dialog-shell">
     <button class="dialog-close" type="button" data-close-conversation aria-label="Close conversation form">
       <span aria-hidden="true">×</span>
@@ -44,7 +46,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
       </form>
     ) : (
       <div class="dialog-unavailable">
-        <span>Enquiry routing not configured</span>
+        <span class="dialog-notice"><Icon name="check" size={18} /><span>Enquiry routing not configured</span></span>
         <p>Details can be prepared here, but an approved secure form destination is required before submission.</p>
         <form class="dialog-form" aria-label="Prepare mandate details">
           <label>
@@ -72,11 +74,11 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 
 <style>
   .conversation-dialog {
-    width: min(720px, calc(100% - 32px));
+    width: min(560px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     margin: auto;
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     padding: 0;
     color: var(--deep-ink);
     background: transparent;
@@ -91,10 +93,10 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
   .dialog-shell {
     position: relative;
     max-height: calc(100dvh - 32px);
-    border: 1px solid var(--soft-grey);
-    border-radius: var(--radius-md);
-    padding: 38px;
-    background: var(--warm-ivory);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    background: var(--surface);
     overflow-y: auto;
   }
 
@@ -103,14 +105,14 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
     z-index: 2;
     top: 16px;
     right: 16px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--soft-grey);
+    border: 1px solid var(--line);
     border-radius: 50%;
-    color: var(--midnight-blue);
-    background: var(--pure-white);
+    color: var(--text);
+    background: var(--surface);
     cursor: pointer;
   }
 
@@ -135,7 +137,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 
   .dialog-heading h2 {
     margin: 8px 0;
-    color: var(--midnight-blue);
+    color: var(--text);
     font-family: var(--heading-font);
     font-size: clamp(2rem, 5vw, 3.2rem);
   }
@@ -164,11 +166,32 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
   .dialog-form textarea {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid var(--soft-grey);
+    height: 48px;
+    border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 12px;
     color: var(--deep-ink);
-    background: var(--pure-white);
+    background: var(--surface);
+  }
+
+  .dialog-form textarea {
+    height: auto;
+  }
+
+  .dialog-form input:focus,
+  .dialog-form textarea:focus {
+    border-color: var(--brand);
+    box-shadow: var(--focus-ring);
+  }
+
+  .dialog-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--warn-text);
+    background: var(--warn-tint);
   }
 
   .dialog-message,

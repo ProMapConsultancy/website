@@ -53,13 +53,14 @@ import { methodSteps } from '../data/methodSteps';
 
 <style>
   .page-hero {
+    width: calc(100% - 24px);
+    margin: 12px auto 0;
+    border-radius: var(--radius-lg);
     min-height: 470px;
     display: grid;
     align-items: end;
-    color: var(--white);
-    background:
-      radial-gradient(circle at 82% 20%, rgba(215,166,107,.12), transparent 24%),
-      var(--ink);
+    color: var(--text-on-dark);
+    background: var(--ink);
   }
 
   .page-hero .container { padding-block: 86px; }

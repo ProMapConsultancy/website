@@ -24,19 +24,20 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#102B3F" />
+    <meta name="theme-color" content="#14171F" />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
   </head>
   <body>
-    <a href="#main-content" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <SiteHeader active={active} />
     <main id="main-content">
       <slot />
@@ -48,13 +49,21 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
 <script>
   const conversationDialog = document.querySelector<HTMLDialogElement>('#conversation-dialog');
+  let conversationTrigger: HTMLElement | null = null;
+
+  const openConversation = (trigger: HTMLElement) => {
+    if (!conversationDialog || conversationDialog.open) return;
+    conversationTrigger = trigger;
+    conversationDialog.showModal();
+    window.requestAnimationFrame(() => {
+      conversationDialog.querySelector<HTMLElement>('button, input, a')?.focus();
+    });
+  };
 
   document.querySelectorAll<HTMLElement>('[data-open-conversation]').forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
       event.preventDefault();
-      if (conversationDialog && !conversationDialog.open) {
-        conversationDialog.showModal();
-      }
+      openConversation(trigger);
     });
   });
 
@@ -66,15 +75,34 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
     if (event.target === conversationDialog) conversationDialog.close();
   });
 
+  conversationDialog?.addEventListener('close', () => {
+    conversationTrigger?.focus();
+  });
+
+  conversationDialog?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(conversationDialog.querySelectorAll<HTMLElement>('button, input, textarea, a')).filter((element) => !element.hasAttribute('disabled'));
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   document.documentElement.classList.add('motion-ready');
 
-  const targets = document.querySelectorAll(
-    '.section-heading, .card, .practice-card, .step, .leader-card, .engagement-grid article, .audience-grid article, .area-intro, .services'
-  );
+  const targets = Array.from(document.querySelectorAll<HTMLElement>(
+    '[data-reveal], .section-heading, .card, .practice-card, .step, .leader-card, .engagement-grid article, .audience-grid article, .area-intro, .services'
+  ));
 
   targets.forEach((element, index) => {
     element.setAttribute('data-reveal', '');
-    element.style.transitionDelay = `${(index % 4) * 70}ms`;
+    element.style.setProperty('--i', String(index % 6));
   });
 
   if ('IntersectionObserver' in window) {
@@ -87,7 +115,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px' }
+      { threshold: 0.15, rootMargin: '0px 0px -40px' }
     );
 
     targets.forEach((target) => observer.observe(target));

@@ -54,13 +54,14 @@ import { engagementModels } from '../data/engagementModels';
 
 <style>
   .page-hero {
+    width: calc(100% - 24px);
+    margin: 12px auto 0;
+    border-radius: var(--radius-lg);
     min-height: 470px;
     display: grid;
     align-items: end;
-    color: var(--white);
-    background:
-      radial-gradient(circle at 82% 20%, rgba(215,166,107,.12), transparent 24%),
-      var(--ink);
+    color: var(--text-on-dark);
+    background: var(--ink);
   }
 
   .page-hero .container { padding-block: 86px; }
@@ -69,23 +70,33 @@ import { engagementModels } from '../data/engagementModels';
 
   .engagement-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    border: 0;
   }
 
   .engagement-grid article {
     min-height: 310px;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
     padding: 34px;
   }
 
   .engagement-grid article:nth-child(odd) { border-left: 1px solid var(--line); }
-  .engagement-grid span { color: var(--teal); font-size: .72rem; }
+  .engagement-grid span { font-size: .72rem; }
+  .engagement-top > span:last-child { color: var(--brand); }
   .engagement-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .engagement-grid article:hover .icon-shell,
+  .engagement-grid article:focus-within .icon-shell {
+    color: var(--surface);
+    border-color: var(--brand);
+    background: var(--brand);
   }
   .engagement-grid h2 { margin: 28px 0 12px; font-family: var(--serif); font-size: 2rem; }
   .engagement-grid article > p { max-width: 470px; color: var(--slate); line-height: 1.7; }
@@ -132,6 +143,10 @@ import { engagementModels } from '../data/engagementModels';
     margin: 0;
     font-family: var(--serif);
     font-size: clamp(2.2rem, 4vw, 4rem);
+  }
+
+  @media (max-width: 1024px) {
+    .engagement-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 700px) {

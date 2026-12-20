@@ -9,10 +9,10 @@ const { inverse = false, compact = false } = Astro.props;
 
 <span class:list={['brand-logo', { inverse, compact }]} aria-hidden="true">
   <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="12" fill="var(--midnight-blue)" />
-    <path d="M14 48V16H34C42.8365 16 50 23.1634 50 32C50 40.8366 42.8365 48 34 48H14Z" stroke="var(--pure-white)" stroke-width="5" stroke-linejoin="round" />
-    <path d="M24 38V26H34C37.3137 26 40 28.6863 40 32C40 35.3137 37.3137 38 34 38H24Z" fill="var(--forest-teal)" />
-    <circle cx="48" cy="48" r="5" fill="var(--muted-copper)" stroke="var(--midnight-blue)" stroke-width="3" />
+    <rect width="64" height="64" rx="12" fill="var(--ink)" />
+    <path d="M14 48V16H34C42.8365 16 50 23.1634 50 32C50 40.8366 42.8365 48 34 48H14Z" stroke="var(--text-on-dark)" stroke-width="5" stroke-linejoin="round" />
+    <path d="M24 38V26H34C37.3137 26 40 28.6863 40 32C40 35.3137 37.3137 38 34 38H24Z" fill="var(--brand)" />
+    <circle cx="48" cy="48" r="5" fill="var(--brand-on-dark)" stroke="var(--ink)" stroke-width="3" />
   </svg>
   {!compact && (
     <span class="brand-wordmark">
@@ -41,19 +41,18 @@ const { inverse = false, compact = false } = Astro.props;
   }
 
   .brand-wordmark strong {
-    color: var(--deep-ink);
-    font-family: var(--heading-font);
+    color: var(--text);
+    font-family: var(--body-font);
     font-size: 1.08rem;
     letter-spacing: -0.02em;
   }
 
   .brand-wordmark small {
     margin-top: 5px;
-    color: var(--slate);
-    font-size: .58rem;
-    font-weight: 800;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-size: .62rem;
+    font-weight: 400;
+    letter-spacing: .04em;
   }
 
   .brand-logo.inverse .brand-wordmark strong {

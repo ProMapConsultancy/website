@@ -41,14 +41,19 @@ const links = [
     position: sticky;
     z-index: 50;
     top: 0;
-    height: 78px;
-    border-bottom: 1px solid var(--light-border);
-    background: rgba(244,243,237,.96);
-    backdrop-filter: blur(14px);
+    height: 72px;
+    border-bottom: 1px solid transparent;
+    background: rgba(247,247,245,.85);
+    backdrop-filter: blur(10px);
+    view-transition-name: site-header;
+  }
+
+  .site-header.scrolled {
+    border-bottom-color: var(--line);
   }
 
   .header-inner {
-    width: min(1180px, calc(100% - 40px));
+    width: min(var(--container), calc(100% - 80px));
     height: 100%;
     margin-inline: auto;
     display: flex;
@@ -61,7 +66,7 @@ const links = [
     align-items: center;
     gap: 10px;
     color: var(--ink-deep);
-    font-family: var(--heading-font);
+    font-family: var(--body-font);
     font-size: 1.35rem;
     font-weight: 700;
   }
@@ -74,26 +79,27 @@ const links = [
 
   .primary-nav a {
     position: relative;
-    color: var(--slate);
-    font-size: .82rem;
-    font-weight: 750;
+    color: var(--text-secondary);
+    font-size: .9375rem;
+    font-weight: 500;
   }
 
   .primary-nav a:not(.nav-cta)::after {
     position: absolute;
     right: 0;
-    bottom: -10px;
+    bottom: -8px;
     left: 0;
     height: 2px;
     content: "";
-    background: var(--teal);
+    background: var(--brand);
     transform: scaleX(0);
-    transition: transform 180ms ease;
+    transform-origin: left;
+    transition: transform 200ms ease;
   }
 
   .primary-nav a.active,
   .primary-nav a:hover {
-    color: var(--ink-deep);
+    color: var(--text);
   }
 
   .primary-nav a.active::after,
@@ -106,10 +112,10 @@ const links = [
     display: inline-flex;
     align-items: center;
     padding-inline: 16px;
-    color: var(--white);
+    color: var(--surface);
     border-radius: var(--radius-sm);
     border: 0;
-    background: var(--secondary-teal);
+    background: var(--brand);
     cursor: pointer;
   }
 
@@ -128,7 +134,7 @@ const links = [
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .header-inner {
       width: min(100% - 32px, 1180px);
     }
@@ -175,7 +181,7 @@ const links = [
       gap: 0;
       box-sizing: border-box;
       padding: 16px 16px max(28px, env(safe-area-inset-bottom));
-      background: var(--paper);
+      background: var(--ink);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -188,8 +194,10 @@ const links = [
       min-height: 58px;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid var(--line);
-      font-size: 1rem;
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--text-on-dark);
+      font-family: var(--heading-font);
+      font-size: 1.25rem;
     }
 
     .primary-nav a::after {
@@ -208,13 +216,17 @@ const links = [
 <script>
   const button = document.querySelector<HTMLButtonElement>('.menu-button');
   const nav = document.querySelector<HTMLElement>('.primary-nav');
+  let lastTrigger: HTMLElement | null = null;
 
   const setMenuOpen = (open: boolean) => {
     if (!button || !nav) return;
+    if (open) lastTrigger = button;
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     nav.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
+    if (open) nav.querySelector<HTMLElement>('a, button')?.focus();
+    if (!open) lastTrigger?.focus();
   };
 
   button?.addEventListener('click', () => {
@@ -227,9 +239,29 @@ const links = [
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setMenuOpen(false);
+    if (event.key === 'Tab' && nav?.classList.contains('open')) {
+      const focusable = Array.from(nav.querySelectorAll<HTMLElement>('a, button')).filter((element) => !element.hasAttribute('disabled'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 860) setMenuOpen(false);
   });
+
+  const updateHeader = () => {
+    document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 8);
+  };
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
 </script>

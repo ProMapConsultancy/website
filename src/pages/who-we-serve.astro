@@ -56,13 +56,14 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
 
 <style>
   .page-hero {
+    width: calc(100% - 24px);
+    margin: 12px auto 0;
+    border-radius: var(--radius-lg);
     min-height: 470px;
     display: grid;
     align-items: end;
-    color: var(--white);
-    background:
-      radial-gradient(circle at 82% 20%, rgba(215,166,107,.12), transparent 24%),
-      var(--primary-navy);
+    color: var(--text-on-dark);
+    background: var(--ink);
   }
 
   .page-hero .container { padding-block: 86px; }
@@ -115,8 +116,7 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
     border: 1px solid var(--line);
     border-radius: 50%;
     color: var(--teal);
-    background:
-      radial-gradient(circle, var(--white) 0 48%, var(--pale-teal) 49% 100%);
+    background: var(--brand-tint);
     box-shadow: 0 18px 38px rgba(16,43,63,.08);
   }
 
@@ -186,14 +186,14 @@ type AudienceIcon = 'policy' | 'building' | 'location' | 'users' | 'assessment';
   }
 
   .audience-grid article:hover .audience-icon-shell {
-    border-color: var(--muted-copper);
-    background:
-      radial-gradient(circle, var(--white) 0 48%, rgba(215,166,107,.32) 49% 100%);
+    color: var(--surface);
+    border-color: var(--brand);
+    background: var(--brand);
     transform: translateY(-5px) rotate(-3deg);
   }
 
   .audience-grid article:hover .audience-icon-ring {
-    border-color: var(--muted-copper);
+    border-color: var(--brand-on-dark);
     transform: rotate(180deg);
   }
 

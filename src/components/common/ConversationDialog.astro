@@ -63,7 +63,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
             Mandate or challenge
             <textarea name="message" rows="4"></textarea>
           </label>
-          <a class="btn btn-secondary" href="/contact/">View contact details</a>
+          <a class="btn btn-secondary" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/contact/`}>View contact details</a>
         </form>
       </div>
     )}
